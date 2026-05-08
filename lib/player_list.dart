@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cricket_player_management/player.dart' as model;
 import 'package:cricket_player_management/player_db.dart' as db;
+import 'package:cricket_player_management/player_form.dart';
 
 class PlayerList extends StatefulWidget {
   const PlayerList({super.key});
@@ -22,6 +23,20 @@ class _PlayerListState extends State<PlayerList> {
     setState(() {
       _playerList = db.PlayerDatabase.instance.readAllPlayers();
     });
+  }
+
+  Future<void> _editPlayer(model.Player player) async {
+    final updatedPlayer = await Navigator.push<model.Player>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => PlayerForm(player: player),
+      ),
+    );
+
+    if (updatedPlayer != null) {
+      await db.PlayerDatabase.instance.updatePlayer(updatedPlayer);
+      _refreshPlayers();
+    }
   }
 
   Color _getColorForPlayer(String name) {
@@ -61,14 +76,23 @@ class _PlayerListState extends State<PlayerList> {
               child: ListTile(
                 title: Text(player.name),
                 subtitle: Text('${player.role}, Age: ${player.age}'),
-                trailing: IconButton(
-                  icon: const Icon(Icons.delete),
-                  onPressed: () async {
-                    if (player.id != null) {
-                      await db.PlayerDatabase.instance.deletePlayer(player.id!);
-                      _refreshPlayers();
-                    }
-                  },
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [      
+                    IconButton(
+                      icon: const Icon(Icons.edit, color: Colors.blue),
+                      onPressed: () => _editPlayer(player),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.delete, color: Colors.red),
+                      onPressed: () async {
+                        if (player.id != null) {
+                          await db.PlayerDatabase.instance.deletePlayer(player.id!);
+                          _refreshPlayers();
+                        }
+                      },
+                    ),
+                  ],
                 ),
               ),
             );
