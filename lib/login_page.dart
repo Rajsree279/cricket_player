@@ -9,10 +9,15 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   void _login() {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (_) => const HomePage()),
@@ -26,34 +31,49 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Login')),
 
       body: Padding(
         padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
 
-            // EMAIL
-            TextField(
-              controller: _emailController,
-              decoration: InputDecoration(
-                labelText: 'Email',
-                labelStyle: const TextStyle(color: Colors.blueAccent),
-                enabledBorder: const OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.blueAccent),
+              // EMAIL
+              TextFormField(
+                controller: _emailController,
+                decoration: InputDecoration(
+                  labelText: 'Email',
+                  labelStyle: const TextStyle(color: Colors.blueAccent),
+                  enabledBorder: const OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.blueAccent),
+                  ),
+                  focusedBorder: const OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.blue),
+                  ),
                 ),
-                focusedBorder: const OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.blue),
-                ),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Email is required';
+                  }
+                  return null;
+                },
               ),
-            ),
 
             const SizedBox(height: 16),
 
             // PASSWORD
-            TextField(
+            TextFormField(
               controller: _passwordController,
               obscureText: true,
               decoration: InputDecoration(
@@ -66,9 +86,15 @@ class _LoginPageState extends State<LoginPage> {
                   borderSide: BorderSide(color: Colors.blue),
                 ),
               ),
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return 'Password is required';
+                }
+                return null;
+              },
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: 6),
 
             // FORGOT PASSWORD
             Align(
@@ -99,6 +125,7 @@ class _LoginPageState extends State<LoginPage> {
           ],
         ),
       ),
+    ),
     );
   }
 }
