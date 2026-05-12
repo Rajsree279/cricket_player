@@ -35,20 +35,17 @@ class PlayerDatabase {
     ''');
   }
 
-  // CREATE
   Future<int> insertPlayer(Player player) async {
     final db = await instance.database;
     return await db.insert('players', player.toMap());
   }
 
-  // READ
   Future<List<Player>> readAllPlayers() async {
     final db = await instance.database;
     final result = await db.query('players');
     return result.map((json) => Player.fromMap(json)).toList();
   }
 
-  // UPDATE
   Future<int> updatePlayer(Player player) async {
     final db = await instance.database;
     return await db.update(
@@ -59,7 +56,6 @@ class PlayerDatabase {
     );
   }
 
-  // DELETE
   Future<int> deletePlayer(int id) async {
     final db = await instance.database;
     return await db.delete(

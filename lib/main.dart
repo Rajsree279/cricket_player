@@ -5,8 +5,8 @@ import 'auth/auth_gate.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(
-    url: 'https://pvcgaaoxjsapnkgzwszh.supabase.co',
-    anonKey: 'sb_publishable_WowBkGtrShG2Ytsmcj0Z6Q_0kGJmV-8',
+    url: 'https://dvoknmngpzugejacheyq.supabase.co',
+    anonKey: 'sb_publishable_gyjqysOOD8OHSBIQfoJl4Q_dtvl3yB0',
   );
   runApp(const MyApp());
 }

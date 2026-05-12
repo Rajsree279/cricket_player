@@ -74,14 +74,10 @@ class _PlayerFormState extends State<PlayerForm> {
                     const SizedBox(height: 32),
                     TextFormField(
                       controller: _nameController,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         labelText: 'Player Name',
-                        prefixIcon: const Icon(
-                          Icons.person,
-                          color: Colors.blueAccent,
-                        ),
-                        labelStyle: const TextStyle(color: Colors.blueAccent),
-                        enabledBorder: const OutlineInputBorder(
+                        labelStyle: TextStyle(color: Colors.blueAccent),
+                        enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(color: Colors.blueAccent),
                         ),
                         focusedBorder: const OutlineInputBorder(
@@ -97,14 +93,10 @@ class _PlayerFormState extends State<PlayerForm> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _roleController,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         labelText: 'Player Role',
-                        prefixIcon: const Icon(
-                          Icons.sports,
-                          color: Colors.blueAccent,
-                        ),
-                        labelStyle: const TextStyle(color: Colors.blueAccent),
-                        enabledBorder: const OutlineInputBorder(
+                        labelStyle: TextStyle(color: Colors.blueAccent),
+                        enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(color: Colors.blueAccent),
                         ),
                         focusedBorder: const OutlineInputBorder(
@@ -120,14 +112,10 @@ class _PlayerFormState extends State<PlayerForm> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _ageController,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         labelText: 'Age',
-                        prefixIcon: const Icon(
-                          Icons.cake,
-                          color: Colors.blueAccent,
-                        ),
-                        labelStyle: const TextStyle(color: Colors.blueAccent),
-                        enabledBorder: const OutlineInputBorder(
+                        labelStyle: TextStyle(color: Colors.blueAccent),
+                        enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(color: Colors.blueAccent),
                         ),
                         focusedBorder: const OutlineInputBorder(

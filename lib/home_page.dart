@@ -46,7 +46,6 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  // UPDATE FUNCTION (simple placeholder)
   void _updatePlayer(int index) async {
     final updatedPlayer = await Navigator.push<Player>(
       context,
@@ -108,24 +107,17 @@ class _HomePageState extends State<HomePage> {
                 margin: const EdgeInsets.symmetric(vertical: 8),
                 child: ListTile(
                   contentPadding: const EdgeInsets.all(16),
-                  leading: Icon(
-                    Icons.sports_cricket,
-                    color: Colors.blueAccent,
-                    size: 32,
-                  ),
                   title: Text('${index + 1}. ${p.name}'),
                   subtitle: Text('${p.role} - Age: ${p.age}'),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // UPDATE BUTTON
                       IconButton(
                         icon: const Icon(Icons.edit, color: Colors.blue),
                         onPressed: () => _updatePlayer(index),
                       ),
-                      // DELETE BUTTON
                       IconButton(
-                        icon: const Icon(Icons.delete, color: Colors.red),
+                        icon: const Icon(Icons.delete),
                         onPressed: () => _deletePlayer(index),
                       ),
                     ],

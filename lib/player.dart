@@ -11,7 +11,6 @@ class Player {
     required this.age,
   });
 
-  // Convert Player to Map<String, dynamic> for DB operations
   Map<String, dynamic> toMap() {
     final map = <String, dynamic>{
       'name': name,
@@ -24,7 +23,6 @@ class Player {
     return map;
   }
 
-  // Create Player from a Map<String, dynamic> (DB query result)
   factory Player.fromMap(Map<String, dynamic> map) {
     return Player(
       id: map['id'] as int?,
@@ -34,7 +32,6 @@ class Player {
     );
   }
 
-  // Copy method with optional new id
   Player copy({int? id}) => Player(
     id: id ?? this.id,
     name: name,

@@ -29,7 +29,6 @@ class _LoginPageState extends State<LoginPage> {
       if (!mounted) return;
 
       if (response.user != null) {
-        // Login successful - navigate to players page
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(const SnackBar(content: Text("Login successful!")));
@@ -86,17 +85,12 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     const SizedBox(height: 32),
-                    // EMAIL
                     TextFormField(
                       controller: _emailController,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         labelText: 'Email',
-                        prefixIcon: const Icon(
-                          Icons.email,
-                          color: Colors.blueAccent,
-                        ),
-                        labelStyle: const TextStyle(color: Colors.blueAccent),
-                        enabledBorder: const OutlineInputBorder(
+                        labelStyle: TextStyle(color: Colors.blueAccent),
+                        enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(color: Colors.blueAccent),
                         ),
                         focusedBorder: const OutlineInputBorder(
@@ -112,18 +106,13 @@ class _LoginPageState extends State<LoginPage> {
                       },
                     ),
                     const SizedBox(height: 16),
-                    // PASSWORD
                     TextFormField(
                       controller: _passwordController,
                       obscureText: true,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         labelText: 'Password',
-                        prefixIcon: const Icon(
-                          Icons.lock,
-                          color: Colors.blueAccent,
-                        ),
-                        labelStyle: const TextStyle(color: Colors.blueAccent),
-                        enabledBorder: const OutlineInputBorder(
+                        labelStyle: TextStyle(color: Colors.blueAccent),
+                        enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(color: Colors.blueAccent),
                         ),
                         focusedBorder: const OutlineInputBorder(
@@ -138,7 +127,6 @@ class _LoginPageState extends State<LoginPage> {
                       },
                     ),
                     const SizedBox(height: 6),
-                    // FORGOT PASSWORD
                     Align(
                       alignment: Alignment.centerRight,
                       child: TextButton(
@@ -147,7 +135,6 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    // LOGIN BUTTON
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(

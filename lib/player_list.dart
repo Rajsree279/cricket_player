@@ -133,11 +133,7 @@ class _PlayerListState extends State<PlayerList> {
                               shape: BoxShape.circle,
                               color: Colors.blueAccent.withOpacity(0.2),
                             ),
-                            child: const Icon(
-                              Icons.sports_cricket,
-                              color: Colors.blueAccent,
-                              size: 28,
-                            ),
+                            child: const SizedBox.shrink(),
                           ),
                           title: Text(
                             player.name,
@@ -197,7 +193,6 @@ class _PlayerListState extends State<PlayerList> {
                                 IconButton(
                                   icon: const Icon(
                                     Icons.delete,
-                                    color: Colors.red,
                                   ),
                                   onPressed: () async {
                                     if (player.id != null) {

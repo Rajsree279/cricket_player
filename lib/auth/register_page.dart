@@ -39,8 +39,7 @@ class _RegisterPageState extends State<RegisterPage> {
       }
 
       if (response.user != null) {
-        // Insert user profile data
-        await Supabase.instance.client.from('profiles').insert({
+        await Supabase.instance.client.from('users').insert({
           'id': response.user!.id,
           'name': _nameController.text.trim(),
           'email': _emailController.text.trim(),
@@ -112,14 +111,10 @@ class _RegisterPageState extends State<RegisterPage> {
                     const SizedBox(height: 32),
                     TextFormField(
                       controller: _nameController,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         labelText: 'Name',
-                        prefixIcon: const Icon(
-                          Icons.person,
-                          color: Colors.blueAccent,
-                        ),
-                        labelStyle: const TextStyle(color: Colors.blueAccent),
-                        enabledBorder: const OutlineInputBorder(
+                        labelStyle: TextStyle(color: Colors.blueAccent),
+                        enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(color: Colors.blueAccent),
                         ),
                         focusedBorder: const OutlineInputBorder(
@@ -136,14 +131,10 @@ class _RegisterPageState extends State<RegisterPage> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _emailController,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         labelText: 'Email',
-                        prefixIcon: const Icon(
-                          Icons.email,
-                          color: Colors.blueAccent,
-                        ),
-                        labelStyle: const TextStyle(color: Colors.blueAccent),
-                        enabledBorder: const OutlineInputBorder(
+                        labelStyle: TextStyle(color: Colors.blueAccent),
+                        enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(color: Colors.blueAccent),
                         ),
                         focusedBorder: const OutlineInputBorder(
@@ -164,14 +155,10 @@ class _RegisterPageState extends State<RegisterPage> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _passwordController,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         labelText: 'Password',
-                        prefixIcon: const Icon(
-                          Icons.lock,
-                          color: Colors.blueAccent,
-                        ),
-                        labelStyle: const TextStyle(color: Colors.blueAccent),
-                        enabledBorder: const OutlineInputBorder(
+                        labelStyle: TextStyle(color: Colors.blueAccent),
+                        enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(color: Colors.blueAccent),
                         ),
                         focusedBorder: const OutlineInputBorder(
