@@ -52,38 +52,118 @@ class _PlayerFormState extends State<PlayerForm> {
       appBar: AppBar(
         title: Text(widget.player == null ? 'Add Player' : 'Edit Player'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            children: [
-              TextFormField(
-                controller: _nameController,
-                decoration: const InputDecoration(labelText: 'Name'),
-                validator: (v) => v == null || v.isEmpty ? 'Enter name' : null,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+          child: SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 500),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text(
+                      'Player Information',
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blueAccent,
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    TextFormField(
+                      controller: _nameController,
+                      decoration: InputDecoration(
+                        labelText: 'Player Name',
+                        prefixIcon: const Icon(
+                          Icons.person,
+                          color: Colors.blueAccent,
+                        ),
+                        labelStyle: const TextStyle(color: Colors.blueAccent),
+                        enabledBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.blueAccent),
+                        ),
+                        focusedBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.blue),
+                        ),
+                      ),
+                      validator:
+                          (v) =>
+                              v == null || v.isEmpty
+                                  ? 'Enter player name'
+                                  : null,
+                    ),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: _roleController,
+                      decoration: InputDecoration(
+                        labelText: 'Player Role',
+                        prefixIcon: const Icon(
+                          Icons.sports,
+                          color: Colors.blueAccent,
+                        ),
+                        labelStyle: const TextStyle(color: Colors.blueAccent),
+                        enabledBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.blueAccent),
+                        ),
+                        focusedBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.blue),
+                        ),
+                      ),
+                      validator:
+                          (v) =>
+                              v == null || v.isEmpty
+                                  ? 'Enter player role'
+                                  : null,
+                    ),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: _ageController,
+                      decoration: InputDecoration(
+                        labelText: 'Age',
+                        prefixIcon: const Icon(
+                          Icons.cake,
+                          color: Colors.blueAccent,
+                        ),
+                        labelStyle: const TextStyle(color: Colors.blueAccent),
+                        enabledBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.blueAccent),
+                        ),
+                        focusedBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.blue),
+                        ),
+                      ),
+                      keyboardType: TextInputType.number,
+                      validator: (v) {
+                        if (v == null || v.isEmpty) return 'Enter age';
+                        if (int.tryParse(v) == null)
+                          return 'Enter valid number';
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 32),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: _save,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blueAccent,
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        child: const Text(
+                          'Save Player',
+                          style: TextStyle(fontSize: 18, color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              TextFormField(
-                controller: _roleController,
-                decoration: const InputDecoration(labelText: 'Role'),
-                validator: (v) => v == null || v.isEmpty ? 'Enter role' : null,
-              ),
-              TextFormField(
-                controller: _ageController,
-                decoration: const InputDecoration(labelText: 'Age'),
-                keyboardType: TextInputType.number,
-                validator: (v) {
-                  if (v == null || v.isEmpty) return 'Enter age';
-                  if (int.tryParse(v) == null) return 'Enter valid number';
-                  return null;
-                },
-              ),
-              const SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: _save,
-                child: const Text('Save'),
-              ),
-            ],
+            ),
           ),
         ),
       ),
